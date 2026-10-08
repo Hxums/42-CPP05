@@ -62,10 +62,15 @@ void	Bureaucrat::decrementGrade()
 
 void	Bureaucrat::signForm(Form f)
 {
-	f.beSigned(this);
-	if (f.getSigned())
+	try
+	{
+		f.beSigned(this);
 		std::cout << this.name() << signed << f.getName() << std::endl;
-
+	}
+	catch (std::exception &e)
+	{
+		std::cout << this->_name << " cannot sign " << form.getName() << " because: " << e.what() << std::endl;
+	}
 }
 
 const char* Bureaucrat::GradeTooHighException::what() const throw()
