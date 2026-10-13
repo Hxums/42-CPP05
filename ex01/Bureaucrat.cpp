@@ -64,12 +64,12 @@ void	Bureaucrat::signForm(Form f)
 {
 	try
 	{
-		f.beSigned(this);
-		std::cout << this.name() << signed << f.getName() << std::endl;
+		f.beSigned(*this);
+		std::cout << this->_name << " signed" << f.getName() << std::endl;
 	}
 	catch (std::exception &e)
 	{
-		std::cout << this->_name << " cannot sign " << form.getName() << " because: " << e.what() << std::endl;
+		std::cout << this->_name << " couldn't sign " << f.getName() << " because " << e.what() << std::endl;
 	}
 }
 

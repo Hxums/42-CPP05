@@ -1,9 +1,11 @@
+
 #ifndef BUREAUCRAT_HPP
 	#define BUREAUCRAT_HPP
 
 #include <string>
 #include <iostream>
 #include <exception>
+class Form;
 
 class Bureaucrat
 {
@@ -14,7 +16,7 @@ class Bureaucrat
 		Bureaucrat(std::string name, int _grade);
 		Bureaucrat(void);
 		Bureaucrat(const Bureaucrat& src);
-		Bureaucrat& operator=(const Bureaucrat& rhs);
+		Bureaucrat& operator=(const Bureaucrat & rhs);
 		virtual ~Bureaucrat(void);
 		std::string getName() const;
 		int			getGrade() const;

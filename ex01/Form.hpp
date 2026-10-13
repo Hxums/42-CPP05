@@ -4,16 +4,17 @@
 #include <string>
 #include <iostream>
 #include <exception>
+class Bureaucrat;
 
 class Form
 {
 	private:
 		const	std::string _name;
-		boolean	_signed;
-		const	int	_signGrade;
+		bool	_signed;
 		const	int	_execGrade;
+		const	int	_signGrade;
 	public:
-		Form(std::string name, int _grade);
+		Form(std::string name, int execGrade, int signGrade);
 		Form(void);
 		Form(const Form& src);
 		Form& operator=(const Form& rhs);
@@ -21,11 +22,7 @@ class Form
 		std::string getName() const;
 		int			getSignGrade() const;
 		int			getExecGrade() const;
-		void		incrementSignGrade();
-		void		incrementExecGrade();
-		void		decrementSignGrade();
-		void		decrementExecGrade();
-		boolean		getSigned();
+		bool		getSigned() const;
 		void		beSigned(Bureaucrat b);
 
 		class GradeTooHighException : public std::exception

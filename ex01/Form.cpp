@@ -2,21 +2,21 @@
 #include <iostream>
 #include "Bureaucrat.hpp"
 
-Form::Form(std::string name, int execGrade, int signGrade) : _name(name), _execGrade(execGrade), _signGrade(signGrade), _signed(false)
+Form::Form(std::string name, int execGrade, int signGrade) : _name(name), _signed(false), _execGrade(execGrade), _signGrade(signGrade)
 {
-	if (grade < 1)
+	if (_signGrade < 1 || _execGrade < 1)
 		throw GradeTooHighException();
-	if (grade > 150)
+	if (_signGrade > 150 || _execGrade > 150)
 		throw GradeTooLowException();
 	std::cout << "Form " << this->_name << " created" << std::endl;
 }
 
-Form::Form() : _name("John Doe"), _execGrade(50), _signGrade(50), _signed(false)
+Form::Form() : _name("Beta Form"), _signed(false), _execGrade(50), _signGrade(50)
 {
 	std::cout << "Form " << this->_name << " created" << std::endl;
 }
 
-Form::Form(const Form& src) : _name(src._name), _grade(src._grade)
+Form::Form(const Form& src) : _name(src._name), _signed(src._signed), _execGrade(src._execGrade), _signGrade(src._signGrade)
 {
 	std::cout << "Form " << src._name << " copied" << std::endl;
 }
@@ -25,7 +25,9 @@ Form& Form::operator=(const Form& rhs)
 {
 	if (this != &rhs)
     {
-		this->_grade = rhs._grade;
+		// only signed value is copied
+		// because others are const
+		this->_signed = rhs._signed;
         std::cout << "Form " << rhs._name << " assigned" << std::endl;
     }
     return *this;
@@ -51,43 +53,18 @@ int Form::getExecGrade() const
 	return this->_execGrade;
 }
 
-void	Form::incrementExecGrade()
+bool	Form::getSigned() const
 {
-	if (this->_execGrade - 1 < 1)
-		throw GradeTooHighException();
-	this->_execGrade -= 1;
+	return this->_signed;
 }
-
-void	Form::incrementSignGrade()
-{
-	if (this->_signGrade - 1 < 1)
-		throw GradeTooHighException();
-	this->_signGrade -= 1;
-}
-
-void	Form::decrementExecGrade()
-{
-	if (this->_execGrade + 1 > 150)
-		throw GradeTooLowException();
-	this->_execGrade += 1;
-}
-
-
-void	Form::decrementSignGrade()
-{
-	if (this->_signGrade + 1 > 150)
-		throw GradeTooLowException();
-	this->_signGrade += 1;
-}
-
 
 void	Form::beSigned(Bureaucrat b)
 {
-	if (b.getGrade() <= this._signGrade)
-		b._signed = true;
+	if (b.getGrade() <= this->_signGrade)
+		this->_signed = true;
+	else
+		throw GradeTooLowException();
 }
-
-void		signForm();
 
 const char* Form::GradeTooHighException::what() const throw()
 {
@@ -99,11 +76,11 @@ const char* Form::GradeTooLowException::what() const throw()
 	return "Grade too low for the form !";
 }
 
-std::ostream & operator<<(std::ostream & os, Form const &b)
+std::ostream & operator<<(std::ostream & os, Form const &f)
 {
-	os << b.getName() << " form,  exec grade " << b.getExecGrade();
-	os << " sign grade " << b.getSignGrade() << ", signed : ";
-	if (b.getSigned())
+	os << f.getName() << " form,  exec grade " << f.getExecGrade();
+	os << " sign grade " << f.getSignGrade() << ", signed : ";
+	if (f.getSigned())
 		os << "yes";
 	else
 		os << "no";
