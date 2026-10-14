@@ -58,7 +58,7 @@ bool	Form::getSigned() const
 	return this->_signed;
 }
 
-void	Form::beSigned(Bureaucrat b)
+void	Form::beSigned(Bureaucrat &b)
 {
 	if (b.getGrade() <= this->_signGrade)
 		this->_signed = true;
@@ -78,7 +78,7 @@ const char* Form::GradeTooLowException::what() const throw()
 
 std::ostream & operator<<(std::ostream & os, Form const &f)
 {
-	os << f.getName() << " form,  exec grade " << f.getExecGrade();
+	os << f.getName() << " form, exec grade " << f.getExecGrade();
 	os << " sign grade " << f.getSignGrade() << ", signed : ";
 	if (f.getSigned())
 		os << "yes";

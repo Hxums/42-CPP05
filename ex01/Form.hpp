@@ -23,7 +23,7 @@ class Form
 		int			getSignGrade() const;
 		int			getExecGrade() const;
 		bool		getSigned() const;
-		void		beSigned(Bureaucrat b);
+		void		beSigned(Bureaucrat &b);
 
 		class GradeTooHighException : public std::exception
 		{
