@@ -2,7 +2,7 @@
 #include <iostream>
 #include "Bureaucrat.hpp"
 
-Form::Form(std::string name, int execGrade, int signGrade) : _name(name), _signed(false), _execGrade(execGrade), _signGrade(signGrade)
+Form::Form(std::string name, int signGrade, int execGrade) : _name(name), _signed(false), _signGrade(signGrade), _execGrade(execGrade)
 {
 	if (_signGrade < 1 || _execGrade < 1)
 		throw GradeTooHighException();
@@ -11,12 +11,12 @@ Form::Form(std::string name, int execGrade, int signGrade) : _name(name), _signe
 	std::cout << "Form " << this->_name << " created" << std::endl;
 }
 
-Form::Form() : _name("Beta Form"), _signed(false), _execGrade(50), _signGrade(50)
+Form::Form() : _name("Beta Form"), _signed(false), _signGrade(50), _execGrade(50)
 {
 	std::cout << "Form " << this->_name << " created" << std::endl;
 }
 
-Form::Form(const Form& src) : _name(src._name), _signed(src._signed), _execGrade(src._execGrade), _signGrade(src._signGrade)
+Form::Form(const Form& src) : _name(src._name), _signed(src._signed), _signGrade(src._signGrade), _execGrade(src._execGrade)
 {
 	std::cout << "Form " << src._name << " copied" << std::endl;
 }

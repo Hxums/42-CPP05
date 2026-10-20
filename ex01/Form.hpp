@@ -11,10 +11,10 @@ class Form
 	private:
 		const	std::string _name;
 		bool	_signed;
-		const	int	_execGrade;
 		const	int	_signGrade;
+		const	int	_execGrade;
 	public:
-		Form(std::string name, int execGrade, int signGrade);
+		Form(std::string name, int signGrade, int execGrade);
 		Form(void);
 		Form(const Form& src);
 		Form& operator=(const Form& rhs);
