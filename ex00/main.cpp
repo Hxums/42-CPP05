@@ -40,6 +40,7 @@ int	main()
 	catch (std::exception & e) {
 		std::cout << "Error : " << e.what() << std::endl;
 	}
+	std::cout << "----------------Destructors----------------\n";
 	delete a;
 	delete b;
 }
