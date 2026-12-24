@@ -22,7 +22,7 @@ class Bureaucrat
 		int			getGrade() const;
 		void		incrementGrade();
 		void		decrementGrade();
-		void		signForm(Form *f);
+		void		signForm(Form &f);
 
 		class GradeTooHighException : public std::exception
 		{

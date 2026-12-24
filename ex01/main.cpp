@@ -9,10 +9,10 @@ int	main()
 	Bureaucrat* b = new Bureaucrat("Bart", 50);
 	Form*		f = new Form();
 	std::cout << "----------------Test with bureaucrat grade too low to sign----------------\n";
-	a->signForm(f);
+	a->signForm(*f);
 	std::cout << *f << std::endl;
 	std::cout << "----------------Test with bureaucrat grade high enough to sign----------------\n";
-	b->signForm(f);
+	b->signForm(*f);
 	std::cout << *f << std::endl;
 	try
 	{
