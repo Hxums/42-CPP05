@@ -66,6 +66,15 @@ void	AForm::beSigned(Bureaucrat &b)
 		throw GradeTooLowException();
 }
 
+void	AForm::execute(Bureaucrat const &b) const
+{
+	if (!this->_signed)
+		throw FormNotSignedException();
+	if (b.getGrade() > this->_execGrade)
+		throw GradeTooLowException();
+	this->executeAction();
+}
+
 const char* AForm::GradeTooHighException::what() const throw()
 {
 	return "Grade too high for the form !";
@@ -74,6 +83,11 @@ const char* AForm::GradeTooHighException::what() const throw()
 const char* AForm::GradeTooLowException::what() const throw()
 {
 	return "Grade too low for the form !";
+}
+
+const char* AForm::FormNotSignedException::what() const throw()
+{
+	return "Form not signed !";
 }
 
 std::ostream & operator<<(std::ostream & os, AForm const &f)

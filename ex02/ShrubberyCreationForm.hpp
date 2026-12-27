@@ -1,18 +1,23 @@
-/*
-ShrubberyCreationForm: Required grades: sign 145, exec 137
-Creates a file <target>_shrubbery 
-in the working directory and writes ASCII trees
-inside it.
-*/
-#pragma once ShrubberyCreationForm
+#ifndef SHRUBBERYCREATIONFORM_HPP
+	#define SHRUBBERYCREATIONFORM_HPP
+
 #include "AForm.hpp"
 class ShrubberyCreationForm : public AForm
 {
+	private:
+		std::string	_target;
 	protected:
-		virtual	void	executeAction(AForm const & form) const;
+		virtual	void	executeAction() const;
 	public:
+		ShrubberyCreationForm(std::string target);
 		ShrubberyCreationForm(void);
-		ShrubberyCreationForm(const AForm& src);
-		ShrubberyCreationForm& operator=(const AForm& rhs);
+		ShrubberyCreationForm(const ShrubberyCreationForm& src);
+		ShrubberyCreationForm& operator=(const ShrubberyCreationForm& rhs);
 		virtual ~ShrubberyCreationForm(void);
+		class FileOpenException : public std::exception
+		{
+			public:
+				virtual const char* what() const throw();
+		};
 };
+#endif
